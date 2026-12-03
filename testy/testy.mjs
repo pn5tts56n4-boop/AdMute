@@ -127,7 +127,7 @@ await test('regresja cookies: panel zatrzymuje i wznawia obsługę na otwartej k
 });
 
 await test('instalacja: wersja, zestawy reguł i wyjątki domyślne', async () => {
-  rowne(await centrala.ew('chrome.runtime.getManifest().version'), '1.0.0', 'wersja');
+  rowne(await centrala.ew('chrome.runtime.getManifest().version'), '1.0.1', 'wersja');
   const s = await stan();
   rowne(s.zestawy, DOMYSLNE_ZESTAWY, 'włączone zestawy');
   potwierdz(s.a.includes('youtube.com') && s.a.includes('mbank.pl') && s.a.includes('gov.pl'), 'reguła 1 (bez blokowania) ma YouTube i chronione domeny');
@@ -451,7 +451,7 @@ await test('panel: pokazuje stronę, dziennik i przełączniki; wyłączniki zap
   const panel = await chrome.otworz(`chrome-extension://${IDROZ}/panel/panel.html?karta=${id}`);
   await panel.czekaj(`document.getElementById('strona').textContent === '${STRONA}'`, 5000, 'nazwa strony w panelu');
   await panel.czekaj(`document.querySelectorAll('#dziennik li').length > 0`, 5000, 'dziennik w panelu');
-  potwierdz((await panel.ew(`document.getElementById('dziennik').textContent`)).includes('Odrzucono zgody'), 'dziennik po polsku');
+  potwierdz(await panel.ew(`document.getElementById('dziennik').textContent.includes(CS.t('z_cookies_odrzucono', '').split('(')[0].trim())`), 'wpis odmowy w języku panelu');
   potwierdz(await panel.ew(`document.getElementById('naStronie').checked && document.getElementById('wlaczone').checked`), 'przełączniki włączone');
   rowne(await panel.ew(`document.querySelectorAll('#moduly-strony input').length`), 5, 'liczba modułów w „Coś nie działa"');
 
@@ -462,14 +462,14 @@ await test('panel: pokazuje stronę, dziennik i przełączniki; wyłączniki zap
   rowne((await ustawieniaZapisane()).wylaczoneStrony[STRONA], ['reklamy'], 'moduł wyłączony tylko na stronie');
 
   await panel.ew(`document.getElementById('naStronie').click()`);
-  await panel.czekaj(`document.getElementById('status').textContent.includes('wyłączone')`, 4000, 'status po wyłączeniu na stronie');
+  await panel.czekaj(`document.getElementById('status').textContent === CS.t('p_status_strona_wylaczona')`, 4000, 'status po wyłączeniu na stronie');
   rowne((await ustawieniaZapisane()).wylaczoneStrony[STRONA], ['*'], 'strona wyłączona w całości');
   await panel.ew(`document.getElementById('naStronie').click()`);
   await panel.czekaj(`document.getElementById('naStronie').checked`, 4000, 'włączenie strony z powrotem');
   rowne((await ustawieniaZapisane()).wylaczoneStrony[STRONA], undefined, 'ustawienie strony usunięte');
 
   await panel.ew(`document.getElementById('wlaczone').click()`);
-  await panel.czekaj(`document.getElementById('status').textContent.includes('wyłączone')`, 4000, 'status po wyłączeniu całości');
+  await panel.czekaj(`document.getElementById('status').textContent === CS.t('p_status_wylaczone')`, 4000, 'status po wyłączeniu całości');
   potwierdz(await panel.ew(`document.getElementById('wiersz-strony').hidden && document.getElementById('przyciskUkryj').disabled`), 'przyciski nieaktywne przy wyłączonym rozszerzeniu');
   rowne(panel.wyjatki, [], 'wyjątki w panelu');
   await Promise.all([strona.zamknij(), panel.zamknij()]);
@@ -480,14 +480,14 @@ await test('panel: strona banku pokazuje komunikat o ochronie, a strona przeglą
   const bank = await chrome.otworz(adres('www.mbank.pl', 'czyste.html', true));
   const id = await idKarty(adres('www.mbank.pl', 'czyste.html', true));
   const panel = await chrome.otworz(`chrome-extension://${IDROZ}/panel/panel.html?karta=${id}`);
-  await panel.czekaj(`document.getElementById('status').textContent.includes('chronionych')`, 5000, 'komunikat o ochronie');
+  await panel.czekaj(`document.getElementById('status').textContent === CS.t('p_status_chroniona')`, 5000, 'komunikat o ochronie');
   potwierdz(await panel.ew(`document.getElementById('wiersz-strony').hidden && document.getElementById('przyciskUkryj').disabled`), 'przełącznik strony ukryty, wybór elementu wyłączony');
   await panel.zamknij();
   const nowa = await chrome.otworz('about:blank');
   const idNowej = await centrala.ew(`chrome.tabs.query({ url: 'about:blank' }).then((t) => t[0]?.id ?? null)`);
   if (idNowej !== null) {
     const panel2 = await chrome.otworz(`chrome-extension://${IDROZ}/panel/panel.html?karta=${idNowej}`);
-    await panel2.czekaj(`document.getElementById('status').textContent.includes('przeglądarki')`, 5000, 'komunikat dla stron przeglądarki');
+    await panel2.czekaj(`document.getElementById('status').textContent === CS.t('p_status_brak_strony')`, 5000, 'komunikat dla stron przeglądarki');
     await panel2.zamknij();
   }
   await Promise.all([bank.zamknij(), nowa.zamknij()]);
@@ -521,7 +521,7 @@ await test('ustawienia: poziomy, wyjątki, ukryte elementy, import, statystyki i
   const { root } = await o.wyslij('DOM.getDocument');
   const { nodeId } = await o.wyslij('DOM.querySelector', { nodeId: root.nodeId, selector: '#plik' });
   await o.wyslij('DOM.setFileInputFiles', { files: [plik], nodeId });
-  await o.czekaj(`document.getElementById('komunikat').textContent.includes('wczytane')`, 5000, 'komunikat po imporcie');
+  await o.czekaj(`document.getElementById('komunikat').textContent === CS.t('o_import_ok')`, 5000, 'komunikat po imporcie');
   const po = await ustawieniaZapisane();
   rowne(po.wyjatkiWlasne, ['dobry.pl'], 'wyjątki po imporcie');
   rowne(po.ukryteElementy, { 'strona.test': ['#cel'] }, 'ukryte elementy po imporcie');
@@ -533,7 +533,7 @@ await test('ustawienia: poziomy, wyjątki, ukryte elementy, import, statystyki i
   await o.ew(`document.getElementById('zeruj-statystyki').click()`);
   await o.czekaj(`!document.getElementById('statystyki').textContent.includes('7')`, 3000, 'wyzerowanie statystyk');
   await o.ew(`document.getElementById('reset').click()`);
-  potwierdz((await o.ew(`document.getElementById('reset').textContent`)).includes('Na pewno'), 'pierwsze kliknięcie prosi o potwierdzenie');
+  potwierdz(await o.ew(`document.getElementById('reset').textContent === CS.t('o_reset_pewny')`), 'pierwsze kliknięcie prosi o potwierdzenie');
   await o.ew(`document.getElementById('reset').click()`);
   await o.czekaj(`document.querySelector('.poziom[data-poziom="standard"]').getAttribute('aria-pressed') === 'true'`, 5000, 'powrót do ustawień domyślnych');
   rowne(o.wyjatki, [], 'wyjątki na stronie ustawień');
