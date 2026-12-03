@@ -13,3 +13,4 @@ Moduł cookies reaguje na zmiany ustawień, odłącza obserwator, anuluje oczeku
 Potwierdzono obie regresje po poprawce. Dodano windows-latest i test obu wejść instalatora, który ustawia tymczasowy USERPROFILE. Lokalny test Windows: otworzyć Windows PowerShell w katalogu repozytorium i uruchomić .\testy\windows.ps1. Oczekiwane są komunikaty PASS bat i PASS ps1 oraz brak końcowego wyjątku. Komunikaty o błędzie integralności w próbach uszkodzonej paczki są oczekiwane.
 Następny krok — zbudować ZIP-y z bieżących źródeł i sprawdzić sumy kontrolne.
 Zbudowano trzy powtarzalne archiwa, potwierdzono sumy 26 plików w każdym instalatorze, CRC i SHA-256 paczek. Dodano changelog. Następny krok — pełny zestaw testów rozpakowanych ZIP-ów na macOS i Linuksie oraz instalatory.
+Utrwalono wcześniejszy test banera pojawiającego się po 31 sekundach w pełnym zestawie przeglądarkowym. Następny krok — uruchomić testy obu platform.

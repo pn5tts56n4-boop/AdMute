@@ -273,6 +273,16 @@ await test('cookies: okno znanego dostawcy (OneTrust) jest odrzucane, a wynik tr
   await karta.zamknij();
 });
 
+await test('cookies: baner po zakończeniu początkowego odpytywania', async () => {
+  await reset();
+  const karta = await chrome.otworz(adres(STRONA, 'czyste.html'));
+  await pauza(31000);
+  await karta.ew(`document.body.insertAdjacentHTML('beforeend', '<div id="onetrust-consent-sdk">Cookies <button id="onetrust-reject-all-handler">Odrzuć wszystkie</button></div>');
+    document.querySelector('#onetrust-reject-all-handler').onclick = () => { window.__wynik = 'odrzucono'; }; true`);
+  rowne(await czekajNaWynik(karta), 'odrzucono', 'późny baner');
+  await karta.zamknij();
+});
+
 await test('cookies: zwykły baner z tekstem jest odrzucany', async () => {
   const karta = await chrome.otworz(adres(STRONA, 'cookies-tekst.html'));
   rowne(await czekajNaWynik(karta), 'odrzucono', 'wynik zgody');
