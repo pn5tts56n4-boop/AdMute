@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Czyste Strony — instalacja</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#142a26;font:1rem/1.55 "Inter",system-ui,sans-serif}
+header,main{max-width:1040px;margin:auto;padding:1.5rem clamp(1rem,5vw,4rem)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bdcfc8}header strong{display:flex;align-items:center;gap:.6rem}header img{width:32px;height:32px}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:2.5rem 0 .8rem}h2{font-size:1.35rem;margin:0 0 .7rem}p{margin:.5rem 0 1.4rem}a{color:#085d52;text-underline-offset:.2em}
+section{margin-top:2rem}fieldset{display:flex;gap:.4rem;border:0;padding:0;flex-wrap:wrap;margin:0 0 1rem}legend{font-weight:650;margin-bottom:.6rem}label{cursor:pointer;padding:.5rem 1rem;border:1px solid #8da49e;border-radius:.5rem;background:white}label:has(:checked){background:#d0f0df;border-color:#1d6b52}input{accent-color:#15664f}
+.console{border-radius:1rem;background:#112722;color:#edfff8;padding:1.25rem}.tools{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.tools b{font:600 .94rem ui-monospace,monospace}button{background:#a9efc6;color:#10271e;border:0;border-radius:.4rem;font:600 1rem system-ui;padding:.65rem 1rem;cursor:pointer}pre{overflow:auto;max-height:13rem;line-height:1.6;font-size:.92rem;padding:.7rem 0;margin:.65rem 0 0;border-top:1px solid #466159}#feedback{margin:0}#feedback:not(:empty){margin-top:.7rem}
+:focus-visible{outline:3px solid #ffab4d;outline-offset:3px}.manual{margin-top:.8rem}footer{margin:3rem 0;border-top:1px solid #bdcfc8;padding-top:1rem}
+</style>
+<header><strong><img alt="" src="ikona.png"> Czyste Strony</strong><a href="https://github.com/pn5tts56n4-boop/AdMute">GitHub</a></header>
+<main><h1>Zainstaluj Czyste Strony.</h1><p>Rozszerzenie do Chrome wycisza reklamy na YouTube, odrzuca opcjonalne zgody i ukrywa uciążliwe okna.</p>
+<section><fieldset><legend>Twój system</legend>
+<label><input name="os" type="radio" value="Windows" checked> Windows</label>
+<label><input name="os" type="radio" value="Linux"> Linux</label>
+<label><input name="os" type="radio" value="macOS"> macOS</label></fieldset>
+<p id="instruction"></p><div class="console"><div class="tools"><b id="shell"></b><button type="button" id="copy">Kopiuj polecenie</button></div><pre tabindex="0"><code id="command"></code></pre><p id="feedback" aria-live="polite"></p></div>
+<p class="manual"><a id="zip">Pobierz ZIP</a></p></section>
+<section><h2>Włącz rozszerzenie w Chrome</h2><p>Otwórz <code>chrome://extensions</code>, włącz „Tryb programisty” i kliknij „Załaduj rozpakowane”. Wskaż folder wyświetlony w terminalu. Przy aktualizacji kliknij przycisk odświeżania obok rozszerzenia.</p></section>
+<footer><a href="https://github.com/pn5tts56n4-boop/AdMute/releases/tag/v1.0.1">Wydanie 1.0.1</a></footer></main>
+<script>
+const scripts = __COMMANDS__;
+const shells = {Windows:"Windows PowerShell", Linux:"Bash", macOS:"zsh lub Bash"};
+const field = id => document.getElementById(id);
+function update() {
+  const os = document.querySelector('input:checked').value;
+  field('shell').textContent = shells[os];
+  field('instruction').textContent = 'Skopiuj cały blok, wklej do terminala (' + shells[os] + ') i zatwierdź.';
+  field('command').textContent = scripts[os === 'Windows' ? 'windows' : 'unix'];
+  field('zip').href = 'https://github.com/pn5tts56n4-boop/AdMute/releases/download/v1.0.1/Czyste-Strony-' + os + '.zip';
+  field('zip').textContent = 'Pobierz ZIP dla ' + os;
+  field('feedback').textContent = '';
+}
+document.querySelector('fieldset').addEventListener('change', update);
+field('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(field('command').textContent);
+    field('feedback').textContent = 'Skopiowano polecenie.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(field('command'));
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    field('feedback').textContent = 'Polecenie zaznaczone. Skopiuj je skrótem Ctrl+C lub ⌘C.';
+  }
+});
+const detected = /mac/i.test(navigator.platform) ? 'macOS' : /linux/i.test(navigator.platform) ? 'Linux' : 'Windows';
+document.querySelector('input[value="' + detected + '"]').checked = true;
+update();
+</script>
+</html>
