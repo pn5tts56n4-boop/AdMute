@@ -32,6 +32,8 @@ Chrome 158 ignoruje `--load-extension`, dlatego testy ładują rozszerzenie pole
 ## Ważne ustalenia
 - Wyrażenie regularne w regule DNR może mieć po skompilowaniu najwyżej 2 KB; dłuższe reguły są po cichu pomijane (stąd osobna reguła na parametr w `reguly/linki.json`).
 - YouTube: przewijanie reklamy na koniec nie działa (zostaje plansza reklamodawcy), a zwykłe `click()` na „Pomiń" jest ignorowane (`isTrusted`).
-  Dlatego domyślnie reklamy są tylko wyciszane; przyspieszanie jest opcją, a klikanie „Pomiń" wymaga opcjonalnego uprawnienia `debugger`.
+  Dlatego domyślnie reklamy są tylko wyciszane; przyspieszanie jest opcją, a przywracanie dźwięku następuje po zakończeniu reklamy.
 - Chrome dopisuje folder `_metadata` do każdego wczytanego rozszerzenia; nie wolno go pakować (testy ładują kopię).
 - W testach z `host-resolver-rules` żądania `http://` do domen z listy HSTS są podnoszone do `https://`, więc testy sieciowe idą po HTTPS.
+
+Test instalacji na Windowsie uruchom w Windows PowerShell z katalogu repozytorium poleceniem `.\testy\windows.ps1`. Skrypt wypakowuje gotowe ZIP-y do nowego katalogu tymczasowego. Wykonuje scenariusze dla pliku BAT i bezpośrednio dla PowerShell. Sukces daje komunikaty `PASS bat` i `PASS ps1` oraz kod 0. Identyczną próbę wykonuje workflow Windows na GitHubie.
