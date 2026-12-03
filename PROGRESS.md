@@ -8,3 +8,4 @@ Bazę 1.0.1 odtworzono z paczek. Zachowano oryginalny ZIP Windows 1.0.0 jako fix
 Następny krok — poprawić przewijanie i dodać test wyjątku oraz globalnego wyłączenia.
 Testy regresyjne odtworzyły oba błędy na bazie (hidden → auto oraz jedno kliknięcie po wyłączeniu). Następny krok — poprawić moduł kosmetyczny.
 Moduł kosmetyczny sprawdza aktualny zakres działania i pomija elementy ukryte przez samą witrynę. Następny krok — cykl życia modułu cookies.
+Moduł cookies reaguje na zmiany ustawień, odłącza obserwator, anuluje oczekujące zadania i może wznowić pracę na tej samej karcie. Następny krok — sprawdzenie regresji i budowa paczek.

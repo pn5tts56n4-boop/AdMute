@@ -70,17 +70,54 @@
   let zegar = null;
   let cofnijPrzezroczystosc = null;
 
-  start();
+  const terminy = new Set();
+  let rewizja = 0;
+  if (!GLOWNA_RAMKA && !(RAMKA_ZGODY.test(location.href) || /^about:/.test(location.href))) return;
 
-  async function start() {
-    // Poza oknem głównym działamy tylko w ramkach z oknem zgody (np. Sourcepoint), nie w reklamach.
-    if (!GLOWNA_RAMKA && !(RAMKA_ZGODY.test(location.href) || /^about:/.test(location.href))) return;
-    if (!CS.czyModulAktywny(await CS.wczytaj(), 'cookies', CS.hostStrony())) return;
-    if (!document.documentElement) return;
+  chrome.storage.onChanged.addListener((zmiany, obszar) => {
+    if (obszar !== 'local' || !zmiany.ustawienia) return;
+    if (zmiany.ustawienia.newValue?.wlaczone === false) {
+      rewizja++;
+      zatrzymaj();
+    } else {
+      aktualizuj();
+    }
+  });
+  aktualizuj();
 
+  async function aktualizuj() {
+    const odczyt = ++rewizja;
+    const ustawienia = await CS.wczytaj();
+    if (odczyt !== rewizja) return;
+    if (!CS.czyModulAktywny(ustawienia, 'cookies', CS.hostStrony())) {
+      zatrzymaj();
+    } else if (!obserwator && document.documentElement) {
+      start();
+    }
+  }
+
+  function pozniej(funkcja, czas) {
+    const id = setTimeout(() => {
+      terminy.delete(id);
+      funkcja();
+    }, czas);
+    terminy.add(id);
+  }
+
+  function zatrzymaj() {
+    obserwator?.disconnect();
+    obserwator = null;
+    clearInterval(zegar);
+    for (const id of terminy) clearTimeout(id);
+    terminy.clear();
+    zaplanowano = false;
+    cofnij();
+  }
+
+  function start() {
     if (GLOWNA_RAMKA) {
       zrobPrzezroczyste();
-      setTimeout(cofnij, CZAS_PRZEZROCZYSTOSCI_MS);
+      pozniej(cofnij, CZAS_PRZEZROCZYSTOSCI_MS);
     }
     obserwator = new MutationObserver(planuj);
     obserwator.observe(document.documentElement, {
@@ -89,14 +126,14 @@
     });
     // Zapasowe sprawdzanie: okno bywa pokazywane bez zmiany, którą obserwator by zauważył.
     zegar = setInterval(planuj, 1000);
-    setTimeout(() => clearInterval(zegar), CZAS_PRACY_MS);
+    pozniej(() => clearInterval(zegar), CZAS_PRACY_MS);
     planuj();
   }
 
   function planuj() {
-    if (zaplanowano) return;
+    if (!obserwator || zaplanowano) return;
     zaplanowano = true;
-    setTimeout(sprawdz, Date.now() - stan.start < CZAS_SZYBKI_MS ? ODSTEP_MS : ODSTEP_POZNY_MS);
+    pozniej(sprawdz, Date.now() - stan.start < CZAS_SZYBKI_MS ? ODSTEP_MS : ODSTEP_POZNY_MS);
   }
 
   function sprawdz() {
@@ -106,7 +143,7 @@
       const teraz = Date.now();
       const reszta = PRZERWA_PO_KLIKNIECIU_MS - (teraz - stan.ostatniKlik);
       if (reszta > 0) {
-        setTimeout(planuj, reszta);
+        pozniej(planuj, reszta);
         return;
       }
       const banery = znajdzBanery(teraz).filter(maWidocznaKontrolke);
@@ -225,7 +262,7 @@
     stan.zgloszone.add(k);
     console.info('[Czyste Strony]', tekst);
     CS.zglos('cookies', wynik, tekst);
-    setTimeout(() => {
+    pozniej(() => {
       try { odblokujPrzewijanie(); } catch (e) { /* strona zmieniła się w trakcie */ }
     }, CZAS_DO_UKRYCIA_MS);
   }
