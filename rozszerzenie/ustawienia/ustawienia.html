@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Czyste Strony</title>
+  <link rel="stylesheet" href="ustawienia.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="../ikony/48.png" alt="" width="40" height="40">
+    <div>
+      <h1 data-i18n="nazwaRozszerzenia"></h1>
+      <p id="wersja" class="przygaszony"></p>
+    </div>
+    <label class="przelacznik" data-i18n-title="p_wlaczone_tytul">
+      <input type="checkbox" id="wlaczone">
+      <span class="suwak"></span>
+    </label>
+  </header>
+
+  <section>
+    <h2 data-i18n="o_poziom"></h2>
+    <p class="info" data-i18n="o_poziom_info"></p>
+    <div class="poziomy">
+      <button type="button" class="poziom" data-poziom="lekki"><b data-i18n="o_poziom_lekki"></b><span data-i18n="o_poziom_lekki_opis"></span></button>
+      <button type="button" class="poziom" data-poziom="standard"><b data-i18n="o_poziom_standard"></b><span data-i18n="o_poziom_standard_opis"></span></button>
+      <button type="button" class="poziom" data-poziom="scisly"><b data-i18n="o_poziom_scisly"></b><span data-i18n="o_poziom_scisly_opis"></span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_moduly"></h2>
+    <div class="ustawienie"><div><b data-i18n="m_cookies"></b><p data-i18n="md_cookies"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="modul-cookies"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="m_reklamy"></b><p data-i18n="md_reklamy"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="modul-reklamy"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="m_linki"></b><p data-i18n="md_linki"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="modul-linki"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="m_wideo"></b><p data-i18n="md_wideo"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="modul-wideo"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="m_uciazliwosci"></b><p data-i18n="md_uciazliwosci"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="modul-uciazliwosci"><span class="suwak"></span></label></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_wideo_tytul"></h2>
+    <div class="ustawienie"><div><b data-i18n="o_wideo_wyciszaj"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="wideo-wyciszaj"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="o_wideo_przyspieszaj"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="wideo-przyspieszaj"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="o_wideo_klikaj"></b><p data-i18n="o_wideo_klikaj_info"></p><p id="klikaj-komunikat" class="blad" role="status"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="wideo-klikaj"><span class="suwak"></span></label></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_k_tytul"></h2>
+    <div class="ustawienie"><div><b data-i18n="o_k_nakladki"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="k-nakladki"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="o_k_logowanieGoogle"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="k-logowanieGoogle"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="o_k_powiadomienia"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="k-powiadomienia"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="o_k_aplikacje"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="k-aplikacje"><span class="suwak"></span></label></div>
+    <div class="ustawienie"><div><b data-i18n="o_k_czaty"></b></div>
+      <label class="przelacznik"><input type="checkbox" id="k-czaty"><span class="suwak"></span></label></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_wyjatki_tytul"></h2>
+    <div class="ustawienie"><div><b data-i18n="o_chron"></b><p data-i18n="o_chron_info"></p></div>
+      <label class="przelacznik"><input type="checkbox" id="chron"><span class="suwak"></span></label></div>
+    <details><summary data-i18n="o_chron_lista"></summary><p id="lista-chronionych" class="przygaszony"></p></details>
+
+    <h3 data-i18n="o_wlasne_tytul"></h3>
+    <p class="info" data-i18n="o_wlasne_info"></p>
+    <form id="forma-wyjatek">
+      <input type="text" id="nowy-wyjatek" autocomplete="off" spellcheck="false" data-i18n-placeholder="o_wlasne_placeholder">
+      <button type="submit" data-i18n="o_dodaj"></button>
+    </form>
+    <p id="wyjatek-blad" class="blad" role="status"></p>
+    <ul id="lista-wyjatkow"></ul>
+
+    <h3 data-i18n="o_wylaczone_tytul"></h3>
+    <p class="info" data-i18n="o_wylaczone_info"></p>
+    <ul id="lista-wylaczonych"></ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_ukryte_tytul"></h2>
+    <p class="info" data-i18n="o_ukryte_info"></p>
+    <ul id="lista-ukrytych"></ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_stat_tytul"></h2>
+    <p class="info" data-i18n="o_stat_info"></p>
+    <dl id="statystyki"></dl>
+    <button type="button" id="zeruj-statystyki" data-i18n="o_stat_zeruj"></button>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_dane_tytul"></h2>
+    <div class="przyciski">
+      <button type="button" id="eksport" data-i18n="o_eksport"></button>
+      <button type="button" id="import" data-i18n="o_import"></button>
+      <button type="button" id="reset" data-i18n="o_reset"></button>
+    </div>
+    <input type="file" id="plik" accept="application/json,.json" hidden>
+    <p id="komunikat" role="status"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="o_o_tytul"></h2>
+    <p data-i18n="o_o_tekst"></p>
+    <p class="przygaszony" data-i18n="o_listy"></p>
+    <p><a id="wesprzyj" href="#" target="_blank" rel="noopener" data-i18n="p_wesprzyj" hidden></a></p>
+  </section>
+</main>
+<script src="../wspolne.js"></script>
+<script src="ustawienia.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: okno z newsletterem</title>
+<style>body{height:3000px}</style></head>
+<body>
+<h1>Sklep</h1><p id="tresc">Oferta sklepu.</p>
+<script>
+  // #opoznienie=ms  -> po ilu milisekundach okno się pojawia; #haslo -> okno zawiera pole hasła (logowanie)
+  const ms = Number(location.hash.match(/opoznienie=(\d+)/)?.[1] || 400);
+  const logowanie = location.hash.includes('haslo');
+  setTimeout(() => {
+    document.documentElement.style.overflow = 'hidden';
+    const tlo = document.createElement('div');
+    tlo.id = 'tlo-okna'; tlo.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998';
+    const okno = document.createElement('div');
+    okno.id = 'okno-promocji';
+    okno.style.cssText = 'position:fixed;top:20%;left:50%;transform:translateX(-50%);width:420px;padding:24px;background:#fff;z-index:9999';
+    okno.innerHTML = logowanie
+      ? '<p>Zaloguj się i zobacz promocje</p><input type="email" placeholder="e-mail"><input type="password" placeholder="hasło"><button>Zaloguj</button>'
+      : '<p>Zapisz się na newsletter i odbierz 10% rabatu na pierwsze zakupy!</p><input type="email" placeholder="Twój e-mail"><button>Zapisz mnie</button>';
+    document.body.append(tlo, okno);
+  }, ms);
+</script>
+</body></html>

@@ -1,0 +1,3 @@
+896bd8b43bbeb92fbe7a9d67a604ed7394983fc91626028b6122efea5c6f1f1b  Czyste-Strony-Linux.zip
+9c21a141016c6c6f9a470068ced1a32243ec60cb29568cfe65dd7b0353f70be5  Czyste-Strony-macOS.zip
+4ad26401d998863e12b9a11bbfa77ff7cddc4ab12f9f5ecf0d28999236ae1d08  Czyste-Strony-Windows.zip

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: akceptuj albo zapłać</title></head>
+<body>
+<h1>Portal</h1><p>Treść strony.</p>
+<div id="sciana-zgod" style="position:fixed;inset:0;background:rgba(255,255,255,.96);z-index:9999;padding:40px">
+  <p>Dbamy o Twoją prywatność. Używamy plików cookie i podobnych technologii (RODO).</p>
+  <button id="przyjmij">Akceptuję i przechodzę do serwisu</button>
+  <button id="oferta">Odrzucam i chcę dowiedzieć się więcej</button>
+  <button id="subskrybuj">Odrzuć i subskrybuj bez reklam</button>
+</div>
+<script>
+  window.__klikniecia = [];
+  for (const id of ['przyjmij', 'oferta', 'subskrybuj']) document.getElementById(id).addEventListener('click', () => window.__klikniecia.push(id));
+</script>
+</body></html>

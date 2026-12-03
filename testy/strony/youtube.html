@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: odtwarzacz YouTube</title></head>
+<body>
+<div id="movie_player" class="html5-video-player"><video id="film" muted="false"></video></div>
+<script>
+  const film = document.getElementById('film');
+  film.muted = false;
+  window.__reklama = (wlacz) => document.getElementById('movie_player').classList.toggle('ad-showing', wlacz);
+</script>
+</body></html>

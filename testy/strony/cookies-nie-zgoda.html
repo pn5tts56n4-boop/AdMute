@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: zwykła strona</title></head>
+<body>
+<h1>Edytor profilu</h1>
+<form onsubmit="return false"><input type="text" value="Jan"><button id="odrzuc-zmiany" type="button">Odrzuć zmiany</button><button id="zapisz-zmiany" type="button">Zapisz</button></form>
+<footer style="position:fixed;bottom:0;left:0;right:0;background:#eee;padding:8px;z-index:100">Polityka prywatności i cookies · Ustawienia</footer>
+<script>
+  window.__klikniecia = 0;
+  for (const id of ['odrzuc-zmiany', 'zapisz-zmiany']) document.getElementById(id).addEventListener('click', () => window.__klikniecia++);
+</script>
+</body></html>

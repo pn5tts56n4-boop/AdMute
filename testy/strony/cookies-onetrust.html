@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: OneTrust</title></head>
+<body>
+<h1>Artykuł</h1><p>Treść strony, którą chcemy czytać.</p>
+<div id="onetrust-consent-sdk">
+  <div id="onetrust-banner-sdk" style="position:fixed;left:0;right:0;bottom:0;padding:20px;background:#fff;border-top:1px solid #ccc;z-index:99999">
+    <p>Używamy plików cookie do analityki i reklam. Możesz zaakceptować wszystkie lub odrzucić.</p>
+    <button id="onetrust-pc-btn-handler">Ustawienia</button>
+    <button id="onetrust-reject-all-handler">Odrzuć wszystkie</button>
+    <button id="onetrust-accept-btn-handler">Akceptuj wszystkie</button>
+  </div>
+</div>
+<script>
+  window.__wynik = null;
+  for (const [id, wynik] of [['onetrust-reject-all-handler', 'odrzucono'], ['onetrust-accept-btn-handler', 'zaakceptowano']]) {
+    document.getElementById(id).addEventListener('click', () => { window.__wynik = wynik; document.getElementById('onetrust-consent-sdk').remove(); });
+  }
+</script>
+</body></html>

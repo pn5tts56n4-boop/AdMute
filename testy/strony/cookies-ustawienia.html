@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: baner z ustawieniami</title></head>
+<body>
+<h1>Artykuł</h1><p>Treść strony.</p>
+<div id="zgody-okno" style="position:fixed;left:0;right:0;bottom:0;padding:16px;background:#fff;border-top:1px solid #aaa;z-index:9999">
+  <div id="widok-glowny">
+    <p>Szanujemy Twoją prywatność. Pliki cookie służą do analityki i marketingu.</p>
+    <button id="akceptuj">Akceptuj wszystkie</button>
+    <button id="dostosuj">Dostosuj</button>
+  </div>
+  <div id="widok-ustawien" hidden>
+    <p>Ustawienia cookie</p>
+    <label><input type="checkbox" id="c-niezbedne" checked disabled> Niezbędne (zawsze aktywne)</label><br>
+    <label><input type="checkbox" id="c-analityczne" checked> Analityczne</label><br>
+    <label><input type="checkbox" id="c-marketingowe" checked> Marketingowe</label><br>
+    <button id="zapisz">Zapisz wybór</button>
+  </div>
+</div>
+<script>
+  window.__wynik = null;
+  document.getElementById('akceptuj').addEventListener('click', () => { window.__wynik = 'zaakceptowano'; });
+  document.getElementById('dostosuj').addEventListener('click', () => {
+    document.getElementById('widok-glowny').hidden = true;
+    document.getElementById('widok-ustawien').hidden = false;
+  });
+  document.getElementById('zapisz').addEventListener('click', () => {
+    window.__wynik = { analityczne: document.getElementById('c-analityczne').checked, marketingowe: document.getElementById('c-marketingowe').checked };
+    document.getElementById('zgody-okno').remove();
+  });
+</script>
+</body></html>

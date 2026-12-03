@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: zwykły baner</title></head>
+<body>
+<h1>Artykuł</h1><p>Treść strony.</p>
+<div class="pasek-ciasteczek" style="position:fixed;left:0;right:0;bottom:0;padding:16px;background:#222;color:#fff;z-index:9999">
+  <span>Ta strona używa ciasteczek (cookies) do celów reklamowych i analitycznych. Zgodnie z RODO możesz wyrazić zgodę.</span>
+  <button id="ok">Akceptuję</button>
+  <button id="nie">Odrzuć</button>
+</div>
+<script>
+  window.__wynik = null;
+  document.getElementById('ok').addEventListener('click', () => { window.__wynik = 'zaakceptowano'; });
+  document.getElementById('nie').addEventListener('click', () => { window.__wynik = 'odrzucono'; document.querySelector('.pasek-ciasteczek').remove(); });
+</script>
+</body></html>

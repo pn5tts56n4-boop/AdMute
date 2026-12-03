@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: żądania sieciowe</title></head>
+<body>
+<h1>Strona z zasobami firm trzecich</h1>
+<script>
+  // Adres strony: #domeny=a.com,b.com  ->  dla każdej domeny doładowujemy skrypt z tej domeny (serwer testowy zwraca ten sam plik).
+  const domeny = (location.hash.match(/domeny=([^&]+)/)?.[1] || '').split(',').filter(Boolean);
+  window.__proby = domeny.length;
+  window.__bledy = {};
+  window.__koniec = 0;
+  for (const domena of domeny) {
+    const s = document.createElement('script');
+    s.src = `{{SCHEMAT}}://${domena}:{{PORT}}/ad.js`;
+    s.onload = () => { window.__koniec++; };
+    s.onerror = () => { window.__bledy[domena] = 1; window.__koniec++; };
+    document.head.append(s);
+  }
+</script>
+</body></html>

@@ -1,0 +1,343 @@
+{
+  "nazwaRozszerzenia": {
+    "message": "Czyste Strony"
+  },
+  "opisRozszerzenia": {
+    "message": "Odrzuca cookies, blokuje reklamy i śledzenie, wycisza reklamy wideo, chowa uciążliwe okna. Wszystko lokalnie."
+  },
+  "p_wlaczone_tytul": {
+    "message": "Włącz lub wyłącz rozszerzenie"
+  },
+  "p_naStronie": {
+    "message": "Na tej stronie:"
+  },
+  "p_status_wylaczone": {
+    "message": "Rozszerzenie jest wyłączone."
+  },
+  "p_status_strona_wylaczona": {
+    "message": "Na tej stronie rozszerzenie jest wyłączone."
+  },
+  "p_status_chroniona": {
+    "message": "Ta strona jest na liście chronionych (bank, płatności lub urząd), więc rozszerzenie niczego tu nie zmienia."
+  },
+  "p_status_brak_strony": {
+    "message": "Na stronach przeglądarki rozszerzenie nie działa."
+  },
+  "p_status_nic": {
+    "message": "Na tej stronie nic jeszcze nie trzeba było poprawiać."
+  },
+  "p_zablokowane": {
+    "message": "Zablokowane żądania reklam i śledzenia: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "p_oczyszczone": {
+    "message": "Oczyszczone linki: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "p_dziennik": {
+    "message": "Co zrobiono na tej stronie"
+  },
+  "p_problem": {
+    "message": "Coś nie działa"
+  },
+  "p_ukryj": {
+    "message": "Ukryj element"
+  },
+  "p_ustawienia": {
+    "message": "Ustawienia"
+  },
+  "p_wesprzyj": {
+    "message": "Wesprzyj projekt"
+  },
+  "p_problem_info": {
+    "message": "Wyłącz wybrane moduły tylko na tej stronie, odśwież ją i sprawdź, który przeszkadzał."
+  },
+  "p_odswiez": {
+    "message": "Odśwież stronę"
+  },
+  "p_zglos": {
+    "message": "Zgłoś problem"
+  },
+  "z_cookies_odrzucono": {
+    "message": "Odrzucono zgody na cookies ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_cookies_zapisano": {
+    "message": "Odznaczono opcje i zapisano wybór ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_cookies_ukryto": {
+    "message": "Schowano baner, którego nie da się odrzucić ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_wideo_wyciszono": {
+    "message": "Wyciszono reklamę wideo"
+  },
+  "z_wideo_przyspieszono": {
+    "message": "Przyspieszono reklamę wideo"
+  },
+  "z_ukryto_reklamy": {
+    "message": "Ukryto elementy reklamowe: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_ukryto_uciazliwosci": {
+    "message": "Ukryto uciążliwe okna i elementy: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_ukryto_wlasne": {
+    "message": "Ukryto elementy wybrane przez Ciebie: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_ukryto_newsletter": {
+    "message": "Schowano okno z zapisem na newsletter: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "wybor_podpowiedz": {
+    "message": "Kliknij element, który chcesz ukryć. Strzałka ↑ zaznacza szerszy, ↓ węższy, Esc anuluje."
+  },
+  "wybor_ukryto": {
+    "message": "Element ukryty."
+  },
+  "wybor_cofnij": {
+    "message": "Cofnij"
+  },
+  "m_cookies": {
+    "message": "Zgody na cookies"
+  },
+  "md_cookies": {
+    "message": "Odrzuca opcjonalne zgody i zostawia tylko niezbędne. Nigdy nie klika „Akceptuj\"."
+  },
+  "m_reklamy": {
+    "message": "Reklamy i śledzenie"
+  },
+  "md_reklamy": {
+    "message": "Blokuje znane sieci reklamowe i śledzące (EasyList, EasyPrivacy) oraz chowa puste miejsca po reklamach."
+  },
+  "m_linki": {
+    "message": "Czyste linki"
+  },
+  "md_linki": {
+    "message": "Usuwa z adresów parametry śledzące (utm_*, fbclid, gclid i podobne) przed załadowaniem strony."
+  },
+  "m_wideo": {
+    "message": "Reklamy wideo (YouTube)"
+  },
+  "md_wideo": {
+    "message": "Wycisza dźwięk reklam na YouTube. Niczego nie blokuje w sieci, więc YouTube nie widzi blokera."
+  },
+  "m_uciazliwosci": {
+    "message": "Uciążliwe okna i elementy"
+  },
+  "md_uciazliwosci": {
+    "message": "Chowa okna zapisu na newsletter, prośby o logowanie Google, zachęty do powiadomień i paski aplikacji."
+  },
+  "o_tytul": {
+    "message": "Ustawienia"
+  },
+  "o_poziom": {
+    "message": "Poziom ochrony"
+  },
+  "o_poziom_info": {
+    "message": "Gotowe zestawy ustawień. Szczegóły zmienisz poniżej."
+  },
+  "o_poziom_lekki": {
+    "message": "Lekki"
+  },
+  "o_poziom_lekki_opis": {
+    "message": "Cookies, czyste linki, uciążliwe okna i wyciszanie reklam wideo. Bez blokowania reklam i śledzenia."
+  },
+  "o_poziom_standard": {
+    "message": "Standard"
+  },
+  "o_poziom_standard_opis": {
+    "message": "Wszystko poza czatami. Zalecany."
+  },
+  "o_poziom_scisly": {
+    "message": "Ścisły"
+  },
+  "o_poziom_scisly_opis": {
+    "message": "Standard plus ukrywanie czatów i przyspieszanie reklam wideo. Częściej coś zepsuje."
+  },
+  "o_moduly": {
+    "message": "Moduły"
+  },
+  "o_wideo_tytul": {
+    "message": "Reklamy wideo"
+  },
+  "o_wideo_wyciszaj": {
+    "message": "Wyciszaj dźwięk reklamy"
+  },
+  "o_wideo_przyspieszaj": {
+    "message": "Przyspieszaj reklamy (16×, eksperyment)"
+  },
+  "o_wideo_klikaj": {
+    "message": "Klikaj „Pomiń\" automatycznie"
+  },
+  "o_wideo_klikaj_info": {
+    "message": "Wymaga uprawnienia „debugger\": Chrome na chwilę pokaże pasek „rozpoczęto debugowanie\". YouTube ignoruje kliknięcia ze skryptu, dlatego klik musi być prawdziwy."
+  },
+  "o_wideo_klikaj_odmowa": {
+    "message": "Uprawnienie nie zostało przyznane."
+  },
+  "o_k_tytul": {
+    "message": "Co chować jako uciążliwe"
+  },
+  "o_k_nakladki": {
+    "message": "Okna z newsletterem i promocjami"
+  },
+  "o_k_logowanieGoogle": {
+    "message": "Okno „Zaloguj się przez Google\""
+  },
+  "o_k_powiadomienia": {
+    "message": "Zachęty do powiadomień push"
+  },
+  "o_k_aplikacje": {
+    "message": "Paski „zainstaluj aplikację\""
+  },
+  "o_k_czaty": {
+    "message": "Czaty i widżety pomocy"
+  },
+  "o_wyjatki_tytul": {
+    "message": "Wyjątki"
+  },
+  "o_chron": {
+    "message": "Nic nie zmieniaj na stronach banków, płatności i urzędów"
+  },
+  "o_chron_info": {
+    "message": "Chroni logowanie i płatności przed przypadkowym zepsuciem."
+  },
+  "o_chron_lista": {
+    "message": "Pokaż listę chronionych domen"
+  },
+  "o_wlasne_tytul": {
+    "message": "Własne wyjątki"
+  },
+  "o_wlasne_info": {
+    "message": "Domeny (np. mojbank.pl), na których rozszerzenie nic nie robi. Obejmują też poddomeny."
+  },
+  "o_wlasne_placeholder": {
+    "message": "np. mojbank.pl"
+  },
+  "o_wyjatek_blad": {
+    "message": "Wpisz poprawną domenę, np. mojbank.pl."
+  },
+  "o_dodaj": {
+    "message": "Dodaj"
+  },
+  "o_usun": {
+    "message": "Usuń"
+  },
+  "o_wylaczone_tytul": {
+    "message": "Strony z wyłączonymi modułami"
+  },
+  "o_wylaczone_info": {
+    "message": "Ustawiane przyciskiem „Coś nie działa\" w panelu ikony."
+  },
+  "o_wylaczone_cale": {
+    "message": "wszystko"
+  },
+  "o_pusto": {
+    "message": "Pusto."
+  },
+  "o_ukryte_tytul": {
+    "message": "Ukryte elementy"
+  },
+  "o_ukryte_info": {
+    "message": "Elementy wskazane przyciskiem „Ukryj element\" w panelu ikony."
+  },
+  "o_dane_tytul": {
+    "message": "Dane"
+  },
+  "o_eksport": {
+    "message": "Eksportuj ustawienia"
+  },
+  "o_import": {
+    "message": "Importuj ustawienia"
+  },
+  "o_import_blad": {
+    "message": "Nie udało się wczytać pliku."
+  },
+  "o_import_ok": {
+    "message": "Ustawienia wczytane."
+  },
+  "o_reset": {
+    "message": "Przywróć ustawienia domyślne"
+  },
+  "o_reset_pewny": {
+    "message": "Na pewno? Kliknij jeszcze raz"
+  },
+  "o_stat_tytul": {
+    "message": "Statystyki"
+  },
+  "o_stat_info": {
+    "message": "Liczone tylko lokalnie, od instalacji."
+  },
+  "o_stat_cookies": {
+    "message": "Odrzucone zgody na cookies"
+  },
+  "o_stat_cookies_ukryte": {
+    "message": "Schowane banery nie do odrzucenia"
+  },
+  "o_stat_wideo": {
+    "message": "Wyciszone lub przyspieszone reklamy wideo"
+  },
+  "o_stat_elementy": {
+    "message": "Schowane elementy"
+  },
+  "o_stat_zeruj": {
+    "message": "Wyzeruj statystyki"
+  },
+  "o_o_tytul": {
+    "message": "O rozszerzeniu"
+  },
+  "o_o_tekst": {
+    "message": "Czyste Strony niczego nie wysyła w sieć: nie ma kont, statystyk ani zdalnych skryptów. Ustawienia i liczniki zostają w tej przeglądarce."
+  },
+  "o_wersja": {
+    "message": "Wersja $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "o_listy": {
+    "message": "Listy blokowania: EasyList i EasyPrivacy (GPLv3+ lub CC BY-SA 3.0), zob. plik LISTY-LICENCJE.txt."
+  }
+}

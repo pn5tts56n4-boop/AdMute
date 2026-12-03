@@ -1,0 +1,27 @@
+LISTY BLOKOWANIA W TYM ROZSZERZENIU
+===================================
+
+Pliki reguly/reklamy.json i reguly/sledzenie.json zawierają reguły przekształcone z publicznych list:
+
+  - EasyList       https://easylist.to
+  - EasyPrivacy    https://easylist.to
+
+oraz własny dodatek autorów rozszerzenia (duże sieci reklamowe i śledzące, same nazwy domen).
+
+Licencja list: EasyList i EasyPrivacy są udostępniane na podwójnej licencji, do wyboru:
+  - GNU General Public License v3 (lub nowsza),
+  - Creative Commons Attribution-ShareAlike 3.0.
+Autorzy: The EasyList authors. Szczegóły: https://easylist.to/pages/licence.html
+
+Przekształcone pliki (reklamy.json, sledzenie.json) rozpowszechniane są na tych samych warunkach
+(CC BY-SA 3.0 albo GPLv3+). Wolno je dalej kopiować i zmieniać pod warunkiem zachowania tego
+zapisu o autorach i licencji.
+
+Wersje list użyte do budowy: EasyList i EasyPrivacy z 27.11.2026 (wersja 202611271803).
+
+Jak powstały reguły: z list wzięto wyłącznie wpisy typu „||domena^" (domena razem z poddomenami),
+zachowując opcje typu żądania i „third-party". Wpisy ze ścieżkami, wyrażeniami regularnymi i
+warunkami na konkretne strony pominięto. Domeny, dla których lista ma wyjątek, oraz domeny okien
+zgód, logowania, płatności i podstawowych zasobów (zob. nagłówek skryptu budującego) nie są blokowane.
+
+Reguły czystych linków (reguly/linki.json) są własnym dziełem autorów rozszerzenia.

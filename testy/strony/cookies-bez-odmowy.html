@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Atrapa: baner bez odmowy</title></head>
+<body>
+<h1>Artykuł</h1><p>Treść strony.</p>
+<div id="komunikat-cookie" style="position:fixed;left:0;right:0;bottom:0;padding:16px;background:#333;color:#fff;z-index:9999">
+  Ta strona korzysta z plików cookie. <button id="rozumiem">OK, rozumiem</button>
+</div>
+<script>
+  window.__klikniecia = 0;
+  document.getElementById('rozumiem').addEventListener('click', () => { window.__klikniecia++; });
+</script>
+</body></html>

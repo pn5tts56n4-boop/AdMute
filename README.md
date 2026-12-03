@@ -1,0 +1,37 @@
+# Czyste Strony (źródła)
+
+Rozszerzenie do Chrome (Manifest V3), jedno dla Windowsa, macOS i Linuxa. Cel: czystsze, spokojniejsze i bardziej prywatne strony.
+Moduły: zgody na cookies (nigdy „Akceptuj"), reklamy i śledzenie (EasyList + EasyPrivacy), czyste linki, reklamy wideo YouTube
+(wyciszanie), uciążliwe okna i własny wybór elementów do ukrycia. Panel ikony: wyłączniki, „Coś nie działa", dziennik zdarzeń.
+Nic nie jest wysyłane w sieć.
+
+## Układ
+- `rozszerzenie/` – to ładuje Chrome i to trafia do paczek (`manifest.json`, `tlo.js`, `wspolne.js`, `tresc/`, `panel/`, `ustawienia/`, `reguly/`, `_locales/`).
+- `narzedzia/` – generatory i pakowanie (nie trafiają do paczek).
+- `testy/` – testy w prawdziwym Chrome i kontrole statyczne.
+- `wydania/` – gotowe pliki dla trzech systemów (tworzy `narzedzia/pakuj.sh`).
+
+## Polecenia
+```
+node testy/statyczne.mjs                 # kontrole statyczne (manifest, pliki, teksty, brak wywołań sieciowych)
+node testy/testy.mjs [fragment-nazwy]    # testy działania w Chrome (czysty profil, atrapy stron, bez internetu)
+node testy/zywe.mjs [sekundy]            # porównanie z Chrome bez rozszerzenia na prawdziwych stronach (potrzebny internet)
+bash narzedzia/pobierz-listy.sh && node narzedzia/zbuduj-reguly.mjs   # odświeżenie reguł sieciowych z list
+node narzedzia/teksty.mjs                # teksty PL/EN (tabela w narzedzia/teksty.mjs -> _locales)
+node narzedzia/zrob-ikony.mjs            # ikony
+bash narzedzia/pakuj.sh                  # trzy gotowe pliki w wydania/ (Windows, macOS, Linux)
+```
+Chrome 158 ignoruje `--load-extension`, dlatego testy ładują rozszerzenie poleceniem CDP `Extensions.loadUnpacked`
+(`--remote-debugging-pipe --enable-unsafe-extension-debugging`). Rozpakowaną paczkę sprawdzisz przez `ROZSZERZENIE_SCIEZKA=<folder> node testy/testy.mjs`.
+
+## Do uzupełnienia przed publikacją
+- `rozszerzenie/wspolne.js`, obiekt `LINKI`: adresy repozytorium, zgłoszeń (GitHub `.../issues`), wsparcia i strony. Puste pola chowają przyciski.
+- Licencja kodu (listy EasyList/EasyPrivacy w `reguly/` mają własną: GPLv3+ albo CC BY-SA 3.0, zob. `rozszerzenie/LISTY-LICENCJE.txt`).
+- Nazwa „Czyste Strony" jest robocza: `narzedzia/teksty.mjs` (klucz `nazwaRozszerzenia`) i nazwy plików w `narzedzia/pakuj.sh`.
+
+## Ważne ustalenia
+- Wyrażenie regularne w regule DNR może mieć po skompilowaniu najwyżej 2 KB; dłuższe reguły są po cichu pomijane (stąd osobna reguła na parametr w `reguly/linki.json`).
+- YouTube: przewijanie reklamy na koniec nie działa (zostaje plansza reklamodawcy), a zwykłe `click()` na „Pomiń" jest ignorowane (`isTrusted`).
+  Dlatego domyślnie reklamy są tylko wyciszane; przyspieszanie jest opcją, a klikanie „Pomiń" wymaga opcjonalnego uprawnienia `debugger`.
+- Chrome dopisuje folder `_metadata` do każdego wczytanego rozszerzenia; nie wolno go pakować (testy ładują kopię).
+- W testach z `host-resolver-rules` żądania `http://` do domen z listy HSTS są podnoszone do `https://`, więc testy sieciowe idą po HTTPS.

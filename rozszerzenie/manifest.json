@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_nazwaRozszerzenia__",
+  "version": "1.0.0",
+  "description": "__MSG_opisRozszerzenia__",
+  "default_locale": "en",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "ikony/16.png",
+    "32": "ikony/32.png",
+    "48": "ikony/48.png",
+    "128": "ikony/128.png"
+  },
+  "action": {
+    "default_title": "__MSG_nazwaRozszerzenia__",
+    "default_popup": "panel/panel.html",
+    "default_icon": {
+      "16": "ikony/16.png",
+      "32": "ikony/32.png"
+    }
+  },
+  "options_ui": {
+    "page": "ustawienia/ustawienia.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "tlo.js"
+  },
+  "permissions": ["storage", "declarativeNetRequest", "scripting", "activeTab"],
+  "optional_permissions": ["debugger"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "reklamy", "enabled": true, "path": "reguly/reklamy.json" },
+      { "id": "sledzenie", "enabled": true, "path": "reguly/sledzenie.json" },
+      { "id": "linki", "enabled": true, "path": "reguly/linki.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["wspolne.js", "tresc/baza.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["wspolne.js", "tresc/cookies-reguly.js", "tresc/cookies.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["wspolne.js", "tresc/kosmetyka-dane.js", "tresc/kosmetyka.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*", "https://www.youtube-nocookie.com/*"],
+      "js": ["wspolne.js", "tresc/youtube.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

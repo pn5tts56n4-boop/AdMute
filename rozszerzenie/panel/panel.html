@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Czyste Strony</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <img src="../ikony/32.png" alt="" width="22" height="22">
+    <h1 data-i18n="nazwaRozszerzenia"></h1>
+    <label class="przelacznik" data-i18n-title="p_wlaczone_tytul">
+      <input type="checkbox" id="wlaczone">
+      <span class="suwak"></span>
+    </label>
+  </header>
+
+  <section id="wiersz-strony" class="wiersz" hidden>
+    <span><span data-i18n="p_naStronie"></span> <b id="strona"></b></span>
+    <label class="przelacznik">
+      <input type="checkbox" id="naStronie">
+      <span class="suwak"></span>
+    </label>
+  </section>
+
+  <p id="status" class="status"></p>
+
+  <section id="podsumowanie" hidden>
+    <p id="zablokowane" class="liczba" hidden></p>
+    <p id="oczyszczone" class="liczba" hidden></p>
+  </section>
+
+  <section id="dziennik-sekcja" hidden>
+    <h2 data-i18n="p_dziennik"></h2>
+    <ul id="dziennik"></ul>
+  </section>
+
+  <section id="problem" hidden>
+    <p class="info" data-i18n="p_problem_info"></p>
+    <div id="moduly-strony"></div>
+    <div class="przyciski">
+      <button type="button" id="odswiez" data-i18n="p_odswiez"></button>
+      <button type="button" id="zglos" data-i18n="p_zglos" hidden></button>
+    </div>
+  </section>
+
+  <nav class="przyciski">
+    <button type="button" id="przyciskProblem" data-i18n="p_problem"></button>
+    <button type="button" id="przyciskUkryj" data-i18n="p_ukryj"></button>
+    <button type="button" id="przyciskUstawienia" data-i18n="p_ustawienia"></button>
+  </nav>
+
+  <footer>
+    <a id="wesprzyj" href="#" target="_blank" rel="noopener" data-i18n="p_wesprzyj" hidden></a>
+  </footer>
+
+  <script src="../wspolne.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

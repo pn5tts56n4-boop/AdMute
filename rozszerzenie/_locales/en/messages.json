@@ -1,0 +1,343 @@
+{
+  "nazwaRozszerzenia": {
+    "message": "Clean Pages"
+  },
+  "opisRozszerzenia": {
+    "message": "Rejects cookies, blocks ads and tracking, mutes video ads, hides annoying pop-ups. Everything stays on your device."
+  },
+  "p_wlaczone_tytul": {
+    "message": "Turn the extension on or off"
+  },
+  "p_naStronie": {
+    "message": "On this site:"
+  },
+  "p_status_wylaczone": {
+    "message": "The extension is turned off."
+  },
+  "p_status_strona_wylaczona": {
+    "message": "The extension is off on this site."
+  },
+  "p_status_chroniona": {
+    "message": "This site is on the protected list (bank, payments or government), so the extension changes nothing here."
+  },
+  "p_status_brak_strony": {
+    "message": "The extension doesn't run on browser pages."
+  },
+  "p_status_nic": {
+    "message": "Nothing has needed cleaning on this page yet."
+  },
+  "p_zablokowane": {
+    "message": "Blocked ad and tracking requests: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "p_oczyszczone": {
+    "message": "Cleaned links: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "p_dziennik": {
+    "message": "What was done on this page"
+  },
+  "p_problem": {
+    "message": "Something's broken"
+  },
+  "p_ukryj": {
+    "message": "Hide an element"
+  },
+  "p_ustawienia": {
+    "message": "Settings"
+  },
+  "p_wesprzyj": {
+    "message": "Support the project"
+  },
+  "p_problem_info": {
+    "message": "Turn modules off on this site only, reload it and see which one was the culprit."
+  },
+  "p_odswiez": {
+    "message": "Reload page"
+  },
+  "p_zglos": {
+    "message": "Report a problem"
+  },
+  "z_cookies_odrzucono": {
+    "message": "Rejected cookie consent ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_cookies_zapisano": {
+    "message": "Unticked options and saved the choice ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_cookies_ukryto": {
+    "message": "Hid a banner that can't be rejected ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_wideo_wyciszono": {
+    "message": "Muted a video ad"
+  },
+  "z_wideo_przyspieszono": {
+    "message": "Sped up a video ad"
+  },
+  "z_ukryto_reklamy": {
+    "message": "Hid ad elements: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_ukryto_uciazliwosci": {
+    "message": "Hid annoying pop-ups and elements: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_ukryto_wlasne": {
+    "message": "Hid elements you picked: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "z_ukryto_newsletter": {
+    "message": "Hid a newsletter pop-up: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "wybor_podpowiedz": {
+    "message": "Click the element you want to hide. ↑ selects a wider one, ↓ a narrower one, Esc cancels."
+  },
+  "wybor_ukryto": {
+    "message": "Element hidden."
+  },
+  "wybor_cofnij": {
+    "message": "Undo"
+  },
+  "m_cookies": {
+    "message": "Cookie consents"
+  },
+  "md_cookies": {
+    "message": "Rejects optional consents and keeps only the necessary ones. Never clicks “Accept”."
+  },
+  "m_reklamy": {
+    "message": "Ads and tracking"
+  },
+  "md_reklamy": {
+    "message": "Blocks known ad and tracking networks (EasyList, EasyPrivacy) and hides empty ad slots."
+  },
+  "m_linki": {
+    "message": "Clean links"
+  },
+  "md_linki": {
+    "message": "Strips tracking parameters (utm_*, fbclid, gclid and similar) from addresses before the page loads."
+  },
+  "m_wideo": {
+    "message": "Video ads (YouTube)"
+  },
+  "md_wideo": {
+    "message": "Mutes ad sound on YouTube. Blocks nothing on the network, so YouTube can't see a blocker."
+  },
+  "m_uciazliwosci": {
+    "message": "Annoying pop-ups and elements"
+  },
+  "md_uciazliwosci": {
+    "message": "Hides newsletter pop-ups, Google sign-in prompts, notification nags and app banners."
+  },
+  "o_tytul": {
+    "message": "Settings"
+  },
+  "o_poziom": {
+    "message": "Protection level"
+  },
+  "o_poziom_info": {
+    "message": "Ready-made presets. You can fine-tune everything below."
+  },
+  "o_poziom_lekki": {
+    "message": "Light"
+  },
+  "o_poziom_lekki_opis": {
+    "message": "Cookies, clean links, annoying pop-ups and muting video ads. No ad and tracker blocking."
+  },
+  "o_poziom_standard": {
+    "message": "Standard"
+  },
+  "o_poziom_standard_opis": {
+    "message": "Everything except chat widgets. Recommended."
+  },
+  "o_poziom_scisly": {
+    "message": "Strict"
+  },
+  "o_poziom_scisly_opis": {
+    "message": "Standard plus hiding chat widgets and speeding up video ads. Breaks things more often."
+  },
+  "o_moduly": {
+    "message": "Modules"
+  },
+  "o_wideo_tytul": {
+    "message": "Video ads"
+  },
+  "o_wideo_wyciszaj": {
+    "message": "Mute ad sound"
+  },
+  "o_wideo_przyspieszaj": {
+    "message": "Speed up ads (16×, experimental)"
+  },
+  "o_wideo_klikaj": {
+    "message": "Click “Skip” automatically"
+  },
+  "o_wideo_klikaj_info": {
+    "message": "Needs the “debugger” permission: Chrome briefly shows a “started debugging” bar. YouTube ignores scripted clicks, so the click has to be real."
+  },
+  "o_wideo_klikaj_odmowa": {
+    "message": "Permission was not granted."
+  },
+  "o_k_tytul": {
+    "message": "What to hide as annoying"
+  },
+  "o_k_nakladki": {
+    "message": "Newsletter and promo pop-ups"
+  },
+  "o_k_logowanieGoogle": {
+    "message": "Google sign-in pop-up"
+  },
+  "o_k_powiadomienia": {
+    "message": "Push notification nags"
+  },
+  "o_k_aplikacje": {
+    "message": "“Install the app” banners"
+  },
+  "o_k_czaty": {
+    "message": "Chat and help widgets"
+  },
+  "o_wyjatki_tytul": {
+    "message": "Exceptions"
+  },
+  "o_chron": {
+    "message": "Change nothing on bank, payment and government sites"
+  },
+  "o_chron_info": {
+    "message": "Protects logins and payments from accidental breakage."
+  },
+  "o_chron_lista": {
+    "message": "Show the list of protected domains"
+  },
+  "o_wlasne_tytul": {
+    "message": "Your exceptions"
+  },
+  "o_wlasne_info": {
+    "message": "Domains (e.g. mybank.com) where the extension does nothing. Subdomains included."
+  },
+  "o_wlasne_placeholder": {
+    "message": "e.g. mybank.com"
+  },
+  "o_wyjatek_blad": {
+    "message": "Enter a valid domain, e.g. mybank.com."
+  },
+  "o_dodaj": {
+    "message": "Add"
+  },
+  "o_usun": {
+    "message": "Remove"
+  },
+  "o_wylaczone_tytul": {
+    "message": "Sites with modules turned off"
+  },
+  "o_wylaczone_info": {
+    "message": "Set with the “Something’s broken” button in the toolbar popup."
+  },
+  "o_wylaczone_cale": {
+    "message": "everything"
+  },
+  "o_pusto": {
+    "message": "Nothing here."
+  },
+  "o_ukryte_tytul": {
+    "message": "Hidden elements"
+  },
+  "o_ukryte_info": {
+    "message": "Elements picked with the “Hide an element” button in the toolbar popup."
+  },
+  "o_dane_tytul": {
+    "message": "Data"
+  },
+  "o_eksport": {
+    "message": "Export settings"
+  },
+  "o_import": {
+    "message": "Import settings"
+  },
+  "o_import_blad": {
+    "message": "Couldn't read the file."
+  },
+  "o_import_ok": {
+    "message": "Settings imported."
+  },
+  "o_reset": {
+    "message": "Restore default settings"
+  },
+  "o_reset_pewny": {
+    "message": "Sure? Click again"
+  },
+  "o_stat_tytul": {
+    "message": "Statistics"
+  },
+  "o_stat_info": {
+    "message": "Counted locally only, since installation."
+  },
+  "o_stat_cookies": {
+    "message": "Rejected cookie consents"
+  },
+  "o_stat_cookies_ukryte": {
+    "message": "Hidden banners that can't be rejected"
+  },
+  "o_stat_wideo": {
+    "message": "Muted or sped-up video ads"
+  },
+  "o_stat_elementy": {
+    "message": "Hidden elements"
+  },
+  "o_stat_zeruj": {
+    "message": "Reset statistics"
+  },
+  "o_o_tytul": {
+    "message": "About"
+  },
+  "o_o_tekst": {
+    "message": "Clean Pages sends nothing over the network: no accounts, no analytics, no remote scripts. Settings and counters stay in this browser."
+  },
+  "o_wersja": {
+    "message": "Version $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "o_listy": {
+    "message": "Block lists: EasyList and EasyPrivacy (GPLv3+ or CC BY-SA 3.0), see LISTY-LICENCJE.txt."
+  }
+}
