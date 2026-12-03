@@ -94,6 +94,38 @@ await centrala.czekaj(`chrome.declarativeNetRequest.testMatchOutcome({ url: 'htt
 
 // ---------- testy ----------
 
+await test('regresja przewijania: wyjątek i wyłącznik globalny zachowują blokadę strony', async () => {
+  for (const ustawienia of [{ wyjatkiWlasne: [STRONA] }, { wlaczone: false }]) {
+    await reset();
+    await ustaw(JSON.stringify(ustawienia));
+    const karta = await chrome.otworz(adres(STRONA, 'przewijanie.html'));
+    await pauza(2200);
+    rowne(await karta.ew('getComputedStyle(document.documentElement).overflowY'), 'hidden', JSON.stringify(ustawienia));
+    await karta.zamknij();
+  }
+  await reset();
+});
+
+await test('regresja cookies: panel zatrzymuje i wznawia obsługę na otwartej karcie', async () => {
+  await reset();
+  const url = adres(STRONA, 'cookies-onetrust.html');
+  const karta = await chrome.otworz(url);
+  await karta.czekaj("window.__wynik === 'odrzucono'", 5000, "pierwsza odmowa");
+  const panel = await chrome.otworz(`chrome-extension://${IDROZ}/panel/panel.html?karta=${await idKarty(url)}`);
+  await panel.czekaj("document.getElementById('wlaczone').checked", 3000, 'panel gotowy');
+  await panel.ew("document.getElementById('wlaczone').click()");
+  await czekajNaStan(s => !s.zestawy.length, 'wyłączenie');
+  await karta.ew(`window.__klik = 0;
+    document.body.insertAdjacentHTML('beforeend', '<div id="onetrust-consent-sdk">Cookies <button id="onetrust-reject-all-handler">Odrzuć wszystkie</button></div>');
+    document.querySelector('#onetrust-reject-all-handler').onclick = () => { window.__klik++; document.querySelector('#onetrust-consent-sdk').remove(); }; true`);
+  await pauza(2200);
+  rowne(await karta.ew('window.__klik'), 0, 'kliknięcia po wyłączeniu');
+  await panel.ew("document.getElementById('wlaczone').click()");
+  await karta.czekaj('window.__klik === 1', 5000, 'wznowienie bez przeładowania');
+  await Promise.all([panel.zamknij(), karta.zamknij()]);
+  await reset();
+});
+
 await test('instalacja: wersja, zestawy reguł i wyjątki domyślne', async () => {
   rowne(await centrala.ew('chrome.runtime.getManifest().version'), '1.0.0', 'wersja');
   const s = await stan();

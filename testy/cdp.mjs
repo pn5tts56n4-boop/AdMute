@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { StringDecoder } from 'node:string_decoder';
 
-export const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const CHROME = process.env.TEST_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const pauza = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Chrome {
@@ -23,7 +23,7 @@ export class Chrome {
     const proces = spawn(CHROME, [
       '--headless=new', '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
       `--user-data-dir=${profil}`, '--no-first-run', '--no-default-browser-check', '--mute-audio',
-      '--disable-background-networking', '--window-size=1280,900', ...argumenty,
+      '--disable-background-networking', '--window-size=1280,900', ...(process.env.TEST_KONTENER === '1' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), ...argumenty,
     ], { stdio: ['ignore', 'pipe', 'pipe', 'pipe', 'pipe'] });
     return new Chrome(proces);
   }
