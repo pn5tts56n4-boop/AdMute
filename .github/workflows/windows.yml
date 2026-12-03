@@ -1,0 +1,13 @@
+name: Test instalatorów Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  instalacja:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test gotowego ZIP-a w izolowanym profilu
+        shell: powershell
+        run: ./testy/windows.ps1

@@ -9,3 +9,6 @@ Następny krok — poprawić przewijanie i dodać test wyjątku oraz globalnego 
 Testy regresyjne odtworzyły oba błędy na bazie (hidden → auto oraz jedno kliknięcie po wyłączeniu). Następny krok — poprawić moduł kosmetyczny.
 Moduł kosmetyczny sprawdza aktualny zakres działania i pomija elementy ukryte przez samą witrynę. Następny krok — cykl życia modułu cookies.
 Moduł cookies reaguje na zmiany ustawień, odłącza obserwator, anuluje oczekujące zadania i może wznowić pracę na tej samej karcie. Następny krok — sprawdzenie regresji i budowa paczek.
+
+Potwierdzono obie regresje po poprawce. Dodano windows-latest i test obu wejść instalatora, który ustawia tymczasowy USERPROFILE. Lokalny test Windows: otworzyć Windows PowerShell w katalogu repozytorium i uruchomić .\testy\windows.ps1. Oczekiwane są komunikaty PASS bat i PASS ps1 oraz brak końcowego wyjątku. Komunikaty o błędzie integralności w próbach uszkodzonej paczki są oczekiwane.
+Następny krok — zbudować ZIP-y z bieżących źródeł i sprawdzić sumy kontrolne.

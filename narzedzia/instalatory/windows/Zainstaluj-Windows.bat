@@ -3,9 +3,10 @@ setlocal
 powershell.exe -NoProfile -File "%~dp0Instaluj.ps1"
 if errorlevel 1 (
   echo Instalacja przerwana. Zobacz instrukcje instalacji recznej.
-  pause
+  if not defined CZYSTE_STRONY_BEZ_CHROME pause
   exit /b 1
 )
+if defined CZYSTE_STRONY_BEZ_CHROME exit /b 0
 set "CEL=%USERPROFILE%\Czyste-Strony"
 powershell.exe -NoProfile -Command "Set-Clipboard -Value $env:CEL"
 
