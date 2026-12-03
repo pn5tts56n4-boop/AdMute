@@ -1,6 +1,6 @@
 # Historia zmian
 
-## 1.0.1 — kandydat do wydania
+## 1.0.1
 
 - Wyjątki witryn i wyłączenie rozszerzenia w panelu chronią blokadę przewijania ustawioną przez stronę.
 - Moduł cookies zatrzymuje obserwację i oczekujące akcje na otwartych kartach. Ponowne włączenie wznawia pracę bez odświeżenia.
