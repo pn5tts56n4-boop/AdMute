@@ -67,7 +67,7 @@
     "message": "Zgłoś problem"
   },
   "z_cookies_odrzucono": {
-    "message": "Odrzucono zgody na cookies ($P1$)",
+    "message": "Kliknięto przycisk odmowy ($P1$)",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -75,7 +75,7 @@
     }
   },
   "z_cookies_zapisano": {
-    "message": "Odznaczono opcje i zapisano wybór ($P1$)",
+    "message": "Kliknięto zapis wyboru ($P1$)",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -206,15 +206,6 @@
   "o_wideo_przyspieszaj": {
     "message": "Przyspieszaj reklamy (16×, eksperyment)"
   },
-  "o_wideo_klikaj": {
-    "message": "Klikaj „Pomiń\" automatycznie"
-  },
-  "o_wideo_klikaj_info": {
-    "message": "Wymaga uprawnienia „debugger\": Chrome na chwilę pokaże pasek „rozpoczęto debugowanie\". YouTube ignoruje kliknięcia ze skryptu, dlatego klik musi być prawdziwy."
-  },
-  "o_wideo_klikaj_odmowa": {
-    "message": "Uprawnienie nie zostało przyznane."
-  },
   "o_k_tytul": {
     "message": "Co chować jako uciążliwe"
   },
@@ -237,7 +228,7 @@
     "message": "Wyjątki"
   },
   "o_chron": {
-    "message": "Nic nie zmieniaj na stronach banków, płatności i urzędów"
+    "message": "Nic nie zmieniaj na wybranych stronach banków, płatności i urzędów"
   },
   "o_chron_info": {
     "message": "Chroni logowanie i płatności przed przypadkowym zepsuciem."
@@ -309,7 +300,7 @@
     "message": "Liczone tylko lokalnie, od instalacji."
   },
   "o_stat_cookies": {
-    "message": "Odrzucone zgody na cookies"
+    "message": "Próby odmowy lub zapisu wyboru cookies"
   },
   "o_stat_cookies_ukryte": {
     "message": "Schowane banery nie do odrzucenia"
@@ -327,7 +318,7 @@
     "message": "O rozszerzeniu"
   },
   "o_o_tekst": {
-    "message": "Czyste Strony niczego nie wysyła w sieć: nie ma kont, statystyk ani zdalnych skryptów. Ustawienia i liczniki zostają w tej przeglądarce."
+    "message": "Ustawienia i statystyki są przechowywane lokalnie w przeglądarce."
   },
   "o_wersja": {
     "message": "Wersja $P1$",

@@ -23,8 +23,7 @@ globalThis.CS ??= (function () {
     wlaczone: true,
     moduly: { cookies: true, reklamy: true, linki: true, wideo: true, uciazliwosci: true },
     uciazliwosci: { nakladki: true, logowanieGoogle: true, powiadomienia: true, aplikacje: true, czaty: false },
-    // klikajPomin wymaga dodatkowego uprawnienia „debugger", o które rozszerzenie prosi dopiero po włączeniu tej opcji.
-    wideo: { wyciszaj: true, przyspieszaj: false, klikajPomin: false },
+    wideo: { wyciszaj: true, przyspieszaj: false },
     chronBankiIUrzedy: true,
     wylaczoneStrony: {},   // host -> ['*'] albo lista modułów wyłączonych tylko tam
     wyjatkiWlasne: [],     // hosty, na których rozszerzenie nic nie robi

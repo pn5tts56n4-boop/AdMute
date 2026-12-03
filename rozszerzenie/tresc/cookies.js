@@ -9,7 +9,7 @@
 (function () {
   const GLOWNA_RAMKA = window === window.top;
 
-  // Tyle czasu od załadowania strony szukamy okna zgody; potem przestajemy obciążać stronę.
+  // Tyle czasu od załadowania strony szukamy okna zgody; potem reagujemy tylko na zmiany w dokumencie.
   const CZAS_PRACY_MS = 30000;
   // Okno zgody pojawia się zwykle w pierwszych sekundach, więc wtedy sprawdzamy stronę co 250 ms, a później
   // rzadziej (strona jest już załadowana, a każde sprawdzenie kosztuje czas procesora).
@@ -89,14 +89,8 @@
     });
     // Zapasowe sprawdzanie: okno bywa pokazywane bez zmiany, którą obserwator by zauważył.
     zegar = setInterval(planuj, 1000);
-    setTimeout(zakoncz, CZAS_PRACY_MS);
+    setTimeout(() => clearInterval(zegar), CZAS_PRACY_MS);
     planuj();
-  }
-
-  function zakoncz() {
-    obserwator?.disconnect();
-    clearInterval(zegar);
-    cofnij();
   }
 
   function planuj() {

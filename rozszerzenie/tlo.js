@@ -69,7 +69,6 @@ chrome.runtime.onMessage.addListener((wiadomosc, nadawca) => {
   if (!wiadomosc || tabId === undefined) return;   // interesują nas tylko wiadomości ze stron
   if (wiadomosc.typ === 'strona') wKolejce(() => nowaStrona(tabId, wiadomosc));
   else if (wiadomosc.typ === 'zdarzenie') wKolejce(() => zdarzenie(tabId, wiadomosc));
-  else if (wiadomosc.typ === 'pomin') kliknijPomin(tabId).catch(() => {});
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => wKolejce(() => chrome.storage.session.remove(klucz(tabId))));
@@ -112,46 +111,4 @@ async function dopiszStatystyki(wiadomosc, liczba) {
   const statystyki = await CS.wczytajStatystyki();
   statystyki[pole] += liczba;
   await chrome.storage.local.set({ statystyki });
-}
-
-// ---------- klikanie „Pomiń" na YouTube (opcja wymagająca uprawnienia „debugger") ----------
-
-// YouTube ignoruje kliknięcia wywołane ze skryptu (sprawdza event.isTrusted), więc klikamy prawdziwym kliknięciem myszy
-// przez chrome.debugger. Chrome na chwilę pokazuje wtedy pasek „debugowanie"; dlatego uprawnienie jest opcjonalne
-// i rozszerzenie prosi o nie dopiero po włączeniu tej opcji w ustawieniach.
-const ZNAJDZ_PRZYCISK = `(() => {
-  const el = [...document.querySelectorAll('.ytp-skip-ad-button,.ytp-ad-skip-button,.ytp-ad-skip-button-modern')]
-    .find(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden');
-  if (!el) return null;
-  const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-})()`;
-
-const trwa = new Set();   // karty, w których właśnie klikamy
-
-async function kliknijPomin(tabId) {
-  if (trwa.has(tabId) || typeof chrome.debugger?.attach !== 'function') return;
-  const ust = await CS.wczytaj();
-  if (!ust.wlaczone || !ust.moduly.wideo || !ust.wideo.klikajPomin) return;
-  trwa.add(tabId);
-  const cel = { tabId };
-  try {
-    await chrome.debugger.attach(cel, '1.3');
-    try {
-      // Pasek „debugowanie" przesuwa stronę, więc pozycję przycisku liczymy dopiero po jego pojawieniu się.
-      await new Promise((r) => setTimeout(r, 300));
-      const { result } = await chrome.debugger.sendCommand(cel, 'Runtime.evaluate', { expression: ZNAJDZ_PRZYCISK, returnByValue: true });
-      const punkt = result?.value;
-      if (!punkt) return;
-      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
-        await chrome.debugger.sendCommand(cel, 'Input.dispatchMouseEvent', {
-          type, x: punkt.x, y: punkt.y, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1,
-        });
-      }
-    } finally {
-      await chrome.debugger.detach(cel).catch(() => {});
-    }
-  } finally {
-    trwa.delete(tabId);
-  }
 }

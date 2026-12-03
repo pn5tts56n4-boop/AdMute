@@ -3,3 +3,6 @@
 Zapisano oryginalne źródła i archiwa 1.0.0. Brak skonfigurowanego zdalnego repozytorium i wskaźnika limitu 5h.
 Pozostają poprawki, testy, workflow Windows, paczki i decyzja o publikacji.
 Następny krok — przenieść bazę 1.0.1 z pulpitu do źródeł i zachować paczkę Windows 1.0.0 do testu aktualizacji.
+
+Bazę 1.0.1 odtworzono z paczek. Zachowano oryginalny ZIP Windows 1.0.0 jako fixture.
+Następny krok — poprawić przewijanie i dodać test wyjątku oraz globalnego wyłączenia.

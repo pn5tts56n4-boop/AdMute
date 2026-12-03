@@ -20,19 +20,6 @@
     $(id).addEventListener('change', () => CS.zapisz((u) => zapis(u, $(id).checked)));
   }
 
-  // „Klikaj Pomiń" wymaga uprawnienia debugger: prosimy o nie dopiero tutaj, po kliknięciu użytkownika.
-  $('wideo-klikaj').addEventListener('change', async () => {
-    $('klikaj-komunikat').textContent = '';
-    let wlaczone = $('wideo-klikaj').checked;
-    if (wlaczone) {
-      wlaczone = await chrome.permissions.request({ permissions: ['debugger'] }).catch(() => false);
-      if (!wlaczone) { $('wideo-klikaj').checked = false; $('klikaj-komunikat').textContent = CS.t('o_wideo_klikaj_odmowa'); }
-    } else {
-      await chrome.permissions.remove({ permissions: ['debugger'] }).catch(() => {});
-    }
-    await CS.zapisz((u) => { u.wideo.klikajPomin = wlaczone; });
-  });
-
   // Poziomy ochrony.
   for (const przycisk of document.querySelectorAll('.poziom')) {
     przycisk.addEventListener('click', () => CS.zapisz((u) => {
@@ -90,8 +77,6 @@
   async function rysuj() {
     const ust = await CS.wczytaj();
     for (const [id, odczyt] of PRZELACZNIKI) $(id).checked = Boolean(odczyt(ust));
-    const maUprawnienie = await chrome.permissions.contains({ permissions: ['debugger'] }).catch(() => false);
-    $('wideo-klikaj').checked = ust.wideo.klikajPomin && maUprawnienie;
     for (const przycisk of document.querySelectorAll('.poziom')) {
       przycisk.setAttribute('aria-pressed', String(jestPoziomem(ust, CS.POZIOMY[przycisk.dataset.poziom])));
     }
@@ -183,7 +168,6 @@
     reset = null;
     $('reset').textContent = CS.t('o_reset');
     await chrome.storage.local.remove('ustawienia');
-    await chrome.permissions.remove({ permissions: ['debugger'] }).catch(() => {});
   });
 
   chrome.storage.onChanged.addListener(() => rysuj());

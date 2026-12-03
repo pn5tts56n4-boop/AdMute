@@ -67,7 +67,7 @@
     "message": "Report a problem"
   },
   "z_cookies_odrzucono": {
-    "message": "Rejected cookie consent ($P1$)",
+    "message": "Clicked the reject button ($P1$)",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -75,7 +75,7 @@
     }
   },
   "z_cookies_zapisano": {
-    "message": "Unticked options and saved the choice ($P1$)",
+    "message": "Clicked to save preferences ($P1$)",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -206,15 +206,6 @@
   "o_wideo_przyspieszaj": {
     "message": "Speed up ads (16×, experimental)"
   },
-  "o_wideo_klikaj": {
-    "message": "Click “Skip” automatically"
-  },
-  "o_wideo_klikaj_info": {
-    "message": "Needs the “debugger” permission: Chrome briefly shows a “started debugging” bar. YouTube ignores scripted clicks, so the click has to be real."
-  },
-  "o_wideo_klikaj_odmowa": {
-    "message": "Permission was not granted."
-  },
   "o_k_tytul": {
     "message": "What to hide as annoying"
   },
@@ -237,7 +228,7 @@
     "message": "Exceptions"
   },
   "o_chron": {
-    "message": "Change nothing on bank, payment and government sites"
+    "message": "Change nothing on listed bank, payment and government sites"
   },
   "o_chron_info": {
     "message": "Protects logins and payments from accidental breakage."
@@ -309,7 +300,7 @@
     "message": "Counted locally only, since installation."
   },
   "o_stat_cookies": {
-    "message": "Rejected cookie consents"
+    "message": "Attempts to reject cookies or save preferences"
   },
   "o_stat_cookies_ukryte": {
     "message": "Hidden banners that can't be rejected"
@@ -327,7 +318,7 @@
     "message": "About"
   },
   "o_o_tekst": {
-    "message": "Clean Pages sends nothing over the network: no accounts, no analytics, no remote scripts. Settings and counters stay in this browser."
+    "message": "Settings and statistics are stored locally in this browser."
   },
   "o_wersja": {
     "message": "Version $P1$",

@@ -1,9 +1,9 @@
 ﻿CZYSTE STRONY - instalacja w Chrome (Windows)
 =============================================
 
-1. Rozpakuj ten plik ZIP (prawy przycisk myszy - "Wyodrębnij wszystko").
+1. W osobnym folderze rozpakuj ten plik ZIP (prawy przycisk myszy - "Wyodrębnij wszystko").
 2. Uruchom plik Zainstaluj-Windows.bat (dwukrotne kliknięcie).
-   Jeśli Windows ostrzeże o nieznanym wydawcy: "Więcej informacji" - "Uruchom mimo to".
+   Jeśli Windows zablokuje instalator, zastosuj metodę „Bez skryptu” opisaną poniżej.
    Skrypt kopiuje rozszerzenie do folderu Czyste-Strony w Twoim profilu (C:\Users\<Ty>\Czyste-Strony), kopiuje jego ścieżkę
    do schowka i otwiera Chrome na stronie rozszerzeń.
 3. W Chrome (strona chrome://extensions):
@@ -31,7 +31,7 @@ Odinstalowanie
   Na stronie rozszerzeń kliknij "Usuń" przy "Czyste Strony", a potem usuń folder Czyste-Strony.
 
 Prywatność
-  Rozszerzenie niczego nie wysyła w sieć: nie ma kont, statystyk ani zdalnych skryptów. Ustawienia i liczniki zostają w przeglądarce.
+  Rozszerzenie niczego nie wysyła w sieć: nie ma kont ani zdalnych skryptów. Ustawienia i liczniki zostają w przeglądarce.
   Chrome przy instalacji napisze, że rozszerzenie "odczytuje i zmienia dane na wszystkich stronach": jest to potrzebne, żeby
   odrzucać okna zgód i chować reklamy na każdej stronie.
 
@@ -41,9 +41,12 @@ Co robi
   - usuwa z linków parametry śledzące (utm_*, fbclid, gclid...),
   - wycisza reklamy wideo na YouTube,
   - chowa uciążliwe okna (newslettery, "Zaloguj się przez Google", zachęty do powiadomień, paski aplikacji),
-  - na stronach banków, płatności i urzędów domyślnie niczego nie zmienia.
+  - na wybranych stronach banków, płatności i urzędów domyślnie niczego nie zmienia.
 
 Gdy coś nie działa
   Kliknij ikonę rozszerzenia, wybierz "Coś nie działa", wyłącz po kolei moduły tylko dla tej strony i odśwież ją.
   Całe rozszerzenie na jednej stronie wyłączysz przełącznikiem "Na tej stronie".
   Ustawienia (poziomy ochrony, wyjątki, ukryte elementy) są w panelu pod przyciskiem "Ustawienia".
+
+Aktualizacja zachowuje poprzedni folder w kopii pod ścieżką wyświetloną przez instalator. Własne pliki z poprzedniej instalacji znajdziesz w tej kopii. Własne wyjątki dodasz w ustawieniach rozszerzenia.
+Jeśli zasady PowerShell blokują instalator, skorzystaj z opisanej powyżej instalacji ręcznej.
