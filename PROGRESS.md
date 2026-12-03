@@ -16,3 +16,11 @@ Zbudowano trzy powtarzalne archiwa, potwierdzono sumy 26 plików w każdym insta
 Utrwalono wcześniejszy test banera pojawiającego się po 31 sekundach w pełnym zestawie przeglądarkowym. Następny krok — uruchomić testy obu platform.
 Testy instalatorów finalnych ZIP-ów ukończone. macOS 8/8, Linux ARM64 8/8, w tym aktualizacja, porównanie kopii bajt po bajcie, uszkodzony plik i kolizje. Następny krok — odebrać wyniki obu pełnych testów przeglądarkowych.
 Pełny zestaw na rozpakowanych ZIP-ach: macOS Chrome for Testing 149 — 26/26; Linux Chromium w kontenerze ARM64 — 26/26. Oba procesy zakończyły się kodem 0. Zsynchronizowano generator tłumaczeń z paczkami i kod zakończenia testu Windows po spodziewanym błędzie instalatora. Następny krok — końcowa weryfikacja powtarzalności i zapis decyzji o publikacji.
+
+## Stan końcowy
+
+Ponowna budowa dała trzy identyczne bajtowo ZIP-y. Sprawdzono integralność archiwów, zgodność z instalatorami i SHA-256. Kandydat znajduje się w wydania/ oraz w folderze Czyste-Strony-1.0.1 na pulpicie. Poprzednie paczki na pulpicie mają dopisek „przed-poprawkami”.
+
+Wstrzymano publikację. Repozytorium nie ma zdalnego adresu GitHub. Brak wyniku uruchomienia instalatorów na Windowsie. Nie utworzono tagu ani GitHub Release.
+
+Dokładny następny krok po wznowieniu — odczytać ten plik i uzyskać wynik workflow „Test instalatorów Windows” na windows-latest dla tych źródeł i plików wydania. Alternatywny test lokalny opisano w README. Przed publikacją sprawdzić wynik obu wejść i zgodność SHA256SUMS.txt z testowanymi paczkami.
