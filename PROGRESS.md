@@ -35,3 +35,4 @@ Repozytorium wysłano w formacie SHA-256 z Documents/GitHub/AdMute. Pierwszy wor
 Wydanie stabilne v1.0.1 opublikowane. Windows i publikacja zakończone sukcesem w Actions 47168082187. Publiczne wydanie latest zawiera trzy ZIP-y i SHA256SUMS.txt; wszystkie cztery sumy zgodne z lokalnymi. Zadanie zakończone.
 
 Dodano bloki terminalowe Linux/macOS i Windows dla publicznego wydania 1.0.1. Każdy pobiera ZIP do osobnego katalogu, sprawdza przypisaną sumę SHA-256 i uruchamia instalator paczki. Następny krok — sprawdzić dokładny kod do skopiowania na trzech systemach, także po uszkodzeniu danych.
+Dokumentacja odsyła do dokładnych bloków do skopiowania. Workflow uruchamia je w zsh, Bash i Windows PowerShell, porównuje pliki z paczką i sprawdza aktualizację oraz odmowę instalacji przy błędnej sumie. Następny krok — odebrać wyniki CI.

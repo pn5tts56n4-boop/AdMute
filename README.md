@@ -37,3 +37,9 @@ Chrome 158 ignoruje `--load-extension`, dlatego testy ładują rozszerzenie pole
 - W testach z `host-resolver-rules` żądania `http://` do domen z listy HSTS są podnoszone do `https://`, więc testy sieciowe idą po HTTPS.
 
 Test instalacji na Windowsie uruchom w Windows PowerShell z katalogu repozytorium poleceniem `.\testy\windows.ps1`. Skrypt wypakowuje gotowe ZIP-y do nowego katalogu tymczasowego. Wykonuje scenariusze dla pliku BAT i bezpośrednio dla PowerShell. Sukces daje komunikaty `PASS bat` i `PASS ps1` oraz kod 0. Identyczną próbę wykonuje workflow Windows na GitHubie.
+
+## Instalacja z terminala
+
+Otwórz [polecenie dla Windows PowerShell](terminal/windows.ps1) lub [polecenie dla macOS i Linuksa](terminal/unix.sh). Skopiuj cały blok przyciskiem kopiowania na GitHubie, wklej go do terminala i zatwierdź. Na macOS użyj zsh lub Bash, a na Linuksie Bash. Na systemach uniksowych polecenie korzysta z curl, unzip i narzędzia do SHA-256. W Windows obowiązują lokalne zasady wykonywania skryptów PowerShell. Jeśli administrator zablokował skrypty, instrukcja w ZIP-ie opisuje instalację ręczną.
+
+Polecenie instaluje wersję 1.0.1 dla bieżącego użytkownika. Przy pierwszej instalacji otwórz chrome://extensions, włącz „Tryb programisty”, kliknij „Załaduj rozpakowane” i wskaż folder wyświetlony w terminalu. Po aktualizacji kliknij przycisk odświeżania przy rozszerzeniu.
