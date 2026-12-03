@@ -32,7 +32,7 @@
     CS.wczytaj().then((nowe) => { ust = nowe; zastosuj(); raportuj(); });
   });
 
-  SPRAWDZENIA_MS.forEach((ms) => setTimeout(() => { raportuj(); odblokujPrzewijanie(); }, ms));
+  SPRAWDZENIA_MS.forEach((ms) => setTimeout(() => { raportuj(); if (zgloszone.uciazliwosci) odblokujPrzewijanie(); }, ms));
   // Szukanie okien z newsletterem trwa tylko przez CZAS_PRACY_MS; potem zdejmujemy obserwator i zegar, żeby nie obciążać strony.
   const obserwator = new MutationObserver(planuj);
   obserwator.observe(document.documentElement, { childList: true, subtree: true });
@@ -166,7 +166,7 @@
   // Okna często blokują przewijanie strony i nie zawsze same je zwalniają. Robimy to tylko wtedy, gdy coś schowaliśmy.
   function odblokujPrzewijanie() {
     try {
-      if (!zgloszone.uciazliwosci && !document.querySelector('[style*="display: none !important"]')) return;
+      if (!CS.czyModulAktywny(ust, 'uciazliwosci', host)) return;
       const html = document.documentElement;
       const zablokowane = [html, document.body].filter((el) => el && getComputedStyle(el).overflowY === 'hidden');
       if (!zablokowane.length || html.scrollHeight <= innerHeight + 50) return;

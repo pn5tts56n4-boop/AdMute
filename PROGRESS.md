@@ -7,3 +7,4 @@ Następny krok — przenieść bazę 1.0.1 z pulpitu do źródeł i zachować pa
 Bazę 1.0.1 odtworzono z paczek. Zachowano oryginalny ZIP Windows 1.0.0 jako fixture.
 Następny krok — poprawić przewijanie i dodać test wyjątku oraz globalnego wyłączenia.
 Testy regresyjne odtworzyły oba błędy na bazie (hidden → auto oraz jedno kliknięcie po wyłączeniu). Następny krok — poprawić moduł kosmetyczny.
+Moduł kosmetyczny sprawdza aktualny zakres działania i pomija elementy ukryte przez samą witrynę. Następny krok — cykl życia modułu cookies.
