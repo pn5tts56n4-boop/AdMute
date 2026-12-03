@@ -33,3 +33,5 @@ W GitHub Desktop otwarto czysty klon Documents/GitHub/AdMute. Przeniesienie hist
 Wykryto niezgodność formatów lokalnych klonów: źródła SHA-1, pusty klon Desktop SHA-256. Przygotowano zastąpienie pustego klonu kopią SHA-1 pod tą samą ścieżką z zachowaniem starego katalogu. Następny krok — push przez Desktop i kontrola Windows.
 Repozytorium wysłano w formacie SHA-256 z Documents/GitHub/AdMute. Pierwszy workflow zakończył się błędem. Kolejny pobiera dokładny commit przez Git SHA-256. Publikacja nastąpi tylko po zaliczeniu Windows i weryfikacji sum z testów macOS i Linux. Następny krok — skontrolować Actions i publiczne zasoby wydania.
 Wydanie stabilne v1.0.1 opublikowane. Windows i publikacja zakończone sukcesem w Actions 47168082187. Publiczne wydanie latest zawiera trzy ZIP-y i SHA256SUMS.txt; wszystkie cztery sumy zgodne z lokalnymi. Zadanie zakończone.
+
+Dodano bloki terminalowe Linux/macOS i Windows dla publicznego wydania 1.0.1. Każdy pobiera ZIP do osobnego katalogu, sprawdza przypisaną sumę SHA-256 i uruchamia instalator paczki. Następny krok — sprawdzić dokładny kod do skopiowania na trzech systemach, także po uszkodzeniu danych.
