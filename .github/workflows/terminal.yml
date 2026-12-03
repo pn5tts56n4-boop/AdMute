@@ -23,4 +23,12 @@ jobs:
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Pobierz publiczny ZIP i sprawdź instalację
-        run: python testy/terminal.py
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! python -X utf8 testy/terminal.py > wynik-terminal.log 2>&1; then
+            cat wynik-terminal.log
+            tail -15 wynik-terminal.log | while IFS= read -r line; do printf '::error::%s\n' "$line"; done
+            exit 1
+          fi
+          cat wynik-terminal.log
