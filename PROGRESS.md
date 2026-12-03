@@ -14,3 +14,4 @@ Potwierdzono obie regresje po poprawce. Dodano windows-latest i test obu wejść
 Następny krok — zbudować ZIP-y z bieżących źródeł i sprawdzić sumy kontrolne.
 Zbudowano trzy powtarzalne archiwa, potwierdzono sumy 26 plików w każdym instalatorze, CRC i SHA-256 paczek. Dodano changelog. Następny krok — pełny zestaw testów rozpakowanych ZIP-ów na macOS i Linuksie oraz instalatory.
 Utrwalono wcześniejszy test banera pojawiającego się po 31 sekundach w pełnym zestawie przeglądarkowym. Następny krok — uruchomić testy obu platform.
+Testy instalatorów finalnych ZIP-ów ukończone. macOS 8/8, Linux ARM64 8/8, w tym aktualizacja, porównanie kopii bajt po bajcie, uszkodzony plik i kolizje. Następny krok — odebrać wyniki obu pełnych testów przeglądarkowych.
