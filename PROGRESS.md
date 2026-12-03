@@ -24,3 +24,6 @@ Ponowna budowa dała trzy identyczne bajtowo ZIP-y. Sprawdzono integralność ar
 Wstrzymano publikację. Repozytorium nie ma zdalnego adresu GitHub. Brak wyniku uruchomienia instalatorów na Windowsie. Nie utworzono tagu ani GitHub Release.
 
 Dokładny następny krok po wznowieniu — odczytać ten plik i uzyskać wynik workflow „Test instalatorów Windows” na windows-latest dla tych źródeł i plików wydania. Alternatywny test lokalny opisano w README. Przed publikacją sprawdzić wynik obu wejść i zgodność SHA256SUMS.txt z testowanymi paczkami.
+
+Po wznowieniu sprawdzono ponownie środowisko: UTM ma maszynę Linux, brak maszyny Windows i zdalnego adresu repozytorium. Test Windows przed rozpakowaniem porównuje teraz SHA-256 ZIP-a z manifestem wydania i wypisuje sprawdzony skrót w logu. Wszystkie trzy sumy lokalne zgadzają się zarówno w wydania/, jak i na pulpicie. Zmiana dotyczy testu, treść paczek jest identyczna.
+Następny krok — uruchomić workflow na windows-latest po uzyskaniu adresu docelowego repozytorium GitHub i dostępu do wysłania commitu. Publikacja stabilna nadal wstrzymana.

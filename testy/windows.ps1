@@ -24,12 +24,21 @@ function Invoke-Installer($entry, $package, $success) {
     if (($LASTEXITCODE -eq 0) -ne $success) { throw "Nieoczekiwany kod $LASTEXITCODE ($entry)" }
 }
 try {
+    $archive = Join-Path $root 'wydania/Czyste-Strony-Windows.zip'
+    $checksums = Get-Content -LiteralPath (Join-Path $root 'wydania/SHA256SUMS.txt')
+    $pattern = '^([0-9a-fA-F]{64})  Czyste-Strony-Windows\.zip$'
+    $entries = @($checksums | Where-Object { $_ -match $pattern })
+    if ($entries.Count -ne 1) { throw 'Brak jednoznacznej sumy SHA-256 paczki Windows.' }
+    $expectedHash = [regex]::Match($entries[0], $pattern).Groups[1].Value
+    $actualHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+    if ($actualHash -ne $expectedHash) { throw 'Suma SHA-256 paczki Windows jest niezgodna.' }
+    Write-Host "Windows ZIP SHA-256: $actualHash"
     Expand-Archive (Join-Path $PSScriptRoot 'fixtures/Windows-1.0.0.zip') "$work/legacy"
     $old = (Resolve-Path "$work/legacy/Czyste-Strony").Path
     if ((Get-Content "$old/manifest.json" -Raw | ConvertFrom-Json).version -ne '1.0.0') { throw 'Zla baza aktualizacji' }
     foreach ($entry in 'bat', 'ps1') {
         $package = "$work/paczka $entry"
-        Expand-Archive (Join-Path $root 'wydania/Czyste-Strony-Windows.zip') $package
+        Expand-Archive -LiteralPath $archive -DestinationPath $package
         $source = (Resolve-Path "$package/Czyste-Strony").Path
         if ((Get-Content "$source/manifest.json" -Raw | ConvertFrom-Json).version -ne '1.0.1') { throw 'Zla wersja paczki' }
         $env:USERPROFILE = [IO.Directory]::CreateDirectory("$work/profil $entry").FullName
