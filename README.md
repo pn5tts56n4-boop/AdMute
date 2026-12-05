@@ -24,9 +24,14 @@ bash narzedzia/pakuj.sh                  # trzy gotowe pliki w wydania/ (Windows
 Chrome 158 ignoruje `--load-extension`, dlatego testy ładują rozszerzenie poleceniem CDP `Extensions.loadUnpacked`
 (`--remote-debugging-pipe --enable-unsafe-extension-debugging`). Rozpakowaną paczkę sprawdzisz przez `ROZSZERZENIE_SCIEZKA=<folder> node testy/testy.mjs`.
 
+## Licencja
+
+Możesz pobierać, instalować i uruchamiać program w niezmienionej postaci. Modyfikowanie oryginalnego kodu projektu wymaga uprzedniej zgody, z wyjątkiem przypadków dozwolonych przez prawo. [Pełne warunki korzystania z kodu](LICENSE).
+
+Listy EasyList i EasyPrivacy oraz utworzone z nich pliki reguł można kopiować i zmieniać na warunkach GPLv3+ albo CC BY-SA 3.0. [Licencje list filtrów](rozszerzenie/LISTY-LICENCJE.txt).
+
 ## Do uzupełnienia przed publikacją
 - `rozszerzenie/wspolne.js`, obiekt `LINKI`: adresy repozytorium, zgłoszeń (GitHub `.../issues`), wsparcia i strony. Puste pola chowają przyciski.
-- Licencja kodu (listy EasyList/EasyPrivacy w `reguly/` mają własną: GPLv3+ albo CC BY-SA 3.0, zob. `rozszerzenie/LISTY-LICENCJE.txt`).
 - Nazwa „Czyste Strony" jest robocza: `narzedzia/teksty.mjs` (klucz `nazwaRozszerzenia`) i nazwy plików w `narzedzia/pakuj.sh`.
 
 ## Ważne ustalenia
